@@ -15,7 +15,7 @@ An offline, single-player first-person action game by **Hossein Pira** · **Fox 
 
 **Windows · macOS · Linux · FreeBSD · Android · Web**
 
-[Download](#download) · [Installation](#installation) · [Controls](#controls) · [Build from source](#build-from-source) · [Support](#support)
+[Download](#download) · [Installation](#installation) · [Controls](#controls) · [Support](#support)
 
 <a href="https://github.com/frank-vpl/IranWarfare/releases/latest">
   <img src="./main-menu.png" alt="Iran Warfare actual main menu, showing the operators, play button, shop and mission selector" width="100%">
@@ -277,54 +277,6 @@ The repository also includes a web entry point, but the standalone release HTML 
 On mobile, use the left movement stick, swipe the right side to aim, and use the on-screen fire, zoom, reload, jump, crouch and slide buttons. Push the movement stick to its outer edge to sprint. You can fire from either side.
 
 When a rescue objective is active, clear the enemies and approach the highlighted hostage markers. Visit the **Controls** screen in the game for the complete reference.
-
----
-
-## Build from source
-
-The dedicated source bundles are intended for developers. They do not contain the private signing keystore or its password.
-
-### Desktop — Rust / Tauri
-
-Install Rust **1.92+**, the appropriate native compiler/platform SDK, and the [Tauri v2 prerequisites](https://v2.tauri.app/start/prerequisites/) for your operating system.
-
-- Windows: Microsoft C++ Build Tools, Windows SDK and WebView2.
-- macOS: Xcode Command Line Tools.
-- Linux: native C development toolchain, GTK3/WebKitGTK 4.1 development libraries, and the Tauri prerequisites for your distro.
-- FreeBSD: native Rust, `pkgconf`, GTK3 and `webkit2-gtk_41`; build the executable directly using Cargo.
-
-Extract the Tauri source ZIP:
-
-```bash
-cd Iran-Warfare-Tauri/src-tauri
-cargo build --locked --release
-```
-
-To build a supported native desktop installer/bundle, install the Tauri CLI v2 and use the project's Tauri configuration:
-
-```bash
-cargo install tauri-cli --version "^2" --locked
-cargo tauri build
-```
-
-FreeBSD packages require platform-specific packaging; Cargo builds the native executable. The portable game frontend and resources are embedded in the binary.
-
-### Android — Java / Android Studio
-
-Extract the Android source ZIP and open the project in Android Studio.
-
-| Build setting | Value |
-| :--- | :--- |
-| Application ID | `com.foxgames.iranwarfare` |
-| JDK | 17 |
-| Android Gradle Plugin | 8.7.3 |
-| Gradle | 8.9 |
-| Minimum API | 24 |
-| Compile / target SDK | 35 |
-
-Install Android SDK 35 through SDK Manager, sync Gradle, and build a release APK. Use **Build → Generate Signed Bundle / APK → APK** with your own signing credentials, or the original release signing key if you are the authorized maintainer publishing an update.
-
-The source archive intentionally excludes signing credentials and Gradle binaries.
 
 ---
 
